@@ -1,1 +1,1 @@
-# SureTrust_Assignments
+# SURE ProEd_Assignments
