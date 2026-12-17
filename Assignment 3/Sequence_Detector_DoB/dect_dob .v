@@ -1,22 +1,16 @@
 `timescale 1ns / 1ps
-//////////////////////////////////////////////////////////////////////////////////
-// Company: 
-// Engineer: 
-// 
 // Create Date: 17.12.2026 16:43:25
-// Design Name: 
+// Design Name: dect_dob
 // Module Name: dect_dob
-// Project Name: 
-// Target Devices: 
-// Tool Versions: 
+// Project Name: DoB sequence detector (eg:Nov 13) 
+// Tool Versions: Vivado 2017.4
 // Description: 
-// 
-// Dependencies: 
-// 
-// Revision:
-// Revision 0.01 - File Created
-// Additional Comments:
-// 
+// Design a sequence detector, that detects your DoB in the input random bitstream.
+// For example my birthday is on NOVEMBER 13, the sequence that I would detect is 1011_01101.
+// Since months are 12, can be encoded in 4-bits
+// Since max days are 31, can be encoded in 5-bits
+// Using an FSM, 
+//
 //////////////////////////////////////////////////////////////////////////////////
 
 
@@ -63,6 +57,7 @@ module dect_dob(
             if (i_seq == 1'b1)begin
                 detected = 1'b1;
                 next_state = s6;  //for overlapping
+               // next_state = s0;  // for non-overlapping sequence
             end else begin
                 detected = 1'b0;
                 next_state = s0;
