@@ -54,7 +54,7 @@ module dect_dob(
         s7 : next_state = (i_seq == 1'b0) ? s8 : s1;
        // s8 : next_state = (i_seq == 1'b1) ? s6 : s0;
        s8 : begin
-            if (i_seq == 1'b1)begin
+            if (i_seq)begin
                 detected = 1'b1;
                 next_state = s6;  //for overlapping
                // next_state = s0;  // for non-overlapping sequence
